@@ -1,0 +1,13 @@
+[phases.setup]
+nixPkgs = ["ffmpeg"]
+
+[phases.build]
+cmds = ["pip install -r requirements.txt"]
+
+[phases.start]
+cmd = "python music_bot.py"
+
+[variables]
+BOT_TOKEN = "required"
+CHANNEL_ID = "required"
+GEMINI_API_KEY = "optional"
