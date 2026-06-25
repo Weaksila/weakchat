@@ -4,6 +4,8 @@ import os
 import random
 import json
 import re
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 import yt_dlp
 from telegram import Bot, ReactionTypeEmoji
@@ -180,24 +182,27 @@ def search_and_download_music(query: str, count: int = 5) -> list:
                         continue
                     
                     # Sifat filtrlari
-                    view_count = entry.get('view_count', 0)
-                    upload_date = entry.get('upload_date', '')
-                    avg_rating = entry.get('average_rating', 0)
-                    
+                    view_count = entry.get('view_count', 0) or 0
+                    upload_date = entry.get('upload_date', '') or ''
+                    avg_rating = entry.get('average_rating', 0) or 0
+
                     # Kamida 100,000 ko'rish bo'lishi kerak
-                    if view_count < 100000:
+                    if view_count and view_count < 100000:
                         logger.info(f"  ⏭️ O'tkazildi: {entry.get('title', 'Unknown')} (ko'rish: {view_count})")
                         continue
-                    
+
                     # 2023 yildan keygi yuklangan bo'lishi kerak
                     if upload_date and len(upload_date) >= 8:
-                        year = int(upload_date[:4])
-                        if year < 2023:
-                            logger.info(f"  ⏭️ O'tkazildi: {entry.get('title', 'Unknown')} (yil: {year})")
-                            continue
-                    
+                        try:
+                            year = int(upload_date[:4])
+                            if year < 2023:
+                                logger.info(f"  ⏭️ O'tkazildi: {entry.get('title', 'Unknown')} (yil: {year})")
+                                continue
+                        except (ValueError, TypeError):
+                            pass
+
                     # Reyting 4.0 dan yuqori bo'lishi kerak
-                    if avg_rating > 0 and avg_rating < 4.0:
+                    if avg_rating and avg_rating > 0 and avg_rating < 4.0:
                         logger.info(f"  ⏭️ O'tkazildi: {entry.get('title', 'Unknown')} (reyting: {avg_rating})")
                         continue
                     
@@ -433,12 +438,38 @@ async def scheduler(bot: Bot):
             await asyncio.sleep(10)
 
 
+def start_health_server():
+    """Render Web Service uchun health check server"""
+    port = int(os.getenv("PORT", "10000"))
+
+    class HealthHandler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain")
+            self.end_headers()
+            self.wfile.write(b"OK")
+
+        def log_message(self, format, *args):
+            pass
+
+    server = HTTPServer(("0.0.0.0", port), HealthHandler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    logger.info(f"🌐 Health server ishga tushdi: port {port}")
+
+
 async def main():
     """Asosiy funksiya"""
+    if not BOT_TOKEN:
+        logger.error("❌ BOT_TOKEN topilmadi! Environment variable yoki config.py ni tekshiring.")
+        return
+
     # FFmpeg borligini tekshirish
     import shutil
     if not shutil.which("ffmpeg"):
         logger.warning("⚠️ FFmpeg topilmadi! ffmpeg_installer o'rnatilmoqda...")
+
+    start_health_server()
 
     bot = Bot(token=BOT_TOKEN)
 

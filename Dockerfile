@@ -20,5 +20,7 @@ COPY logo.png .
 # Create necessary directories
 RUN mkdir -p downloads
 
+EXPOSE 10000
+
 # Run the bot
 CMD ["python", "music_bot.py"]
