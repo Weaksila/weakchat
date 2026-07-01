@@ -5,7 +5,7 @@
 import os
 
 # 1. BOT TOKEN - @BotFather dan olingan token
-BOT_TOKEN = os.getenv("BOT_TOKEN", "")
+BOT_TOKEN = os.getenv("BOT_TOKEN", "8706774509:AAEjSoPem3btR8_zpuiA8GW9pUd7a8BKkf4")
 
 # 1.1 GEMINI API KALITI (AI DJ uchun)
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
@@ -16,60 +16,41 @@ CHANNEL_ID = os.getenv("CHANNEL_ID", "@carmusicweak")
 # 3. INTERVAL - Har necha daqiqada musiqa yuborish (default: 1 daqiqa)
 INTERVAL_MINUTES = 1
 
-# 4. QIDIRUV SO'ZLARI - Bot shu mavzularda musiqa qidiradi
-# 4. QIDIRUV SO'ZLARI - Bot shu mavzularda musiqa qidiradi
-MORNING_QUERIES = [
-    "uzbek rap 2024 official",
-    "uzbek trap 2024 official",
-    "uzbek hip hop 2024",
-    "uzbek music 2024 official",
-    "navai 2024 official",
-    "jony 2024 official",
-    "uzbek song 2024",
-    "uzbek bass boosted 2024",
-    "phonk music 2024 official",
-    "russian phonk drift 2024 best quality",
-    "bass boosted english 2024 official",
-    "car music bass boosted 320kbps",
-    "slap house 2024 official music video",
-    "russian trap 2024 official",
-    "electronic bass music 2024"
+# 4. QIDIRUV SO'ZLARI - Tillar bo'yicha
+UZBEK_QUERIES = [
+    "uzbek hit 2025 million views",
+    "uzbek viral song 2025",
+    "uzbek music 2025 official",
+    "uzbek rap 2025 trend",
+    "uzbek bass boosted 2025",
+    "uzbek new song 2025",
+    "tashkent hit music 2025",
+    "uzb pop music 2025",
 ]
 
-DAY_QUERIES = [
-    "uzbek pop 2024 official",
-    "uzbek hit 2024 official",
-    "uzbek dance 2024 official",
-    "uzbek song 2024 hit",
-    "navai new song 2024",
-    "jony new song 2024",
-    "uzbek music 2024 hit",
-    "russian hit 2024 official video",
-    "english pop hit 2024 official audio",
-    "car music mix 2024 best quality",
-    "tiktok mashup 2024 official",
-    "russian club music 2024 official",
-    "electronic dance music hits 2024 official",
-    "bass boosted car music 2024 320kbps",
-    "russian pop 2024 official",
-    "english dance hits 2024"
+RUSSIAN_QUERIES = [
+    "russian viral hit 2025 official",
+    "russian hit 2025 trend",
+    "jony 2025 new song",
+    "navai 2025 new song",
+    "russian phonk car music 2025",
+    "russian deep house 2025",
+    "russian pop hits 2025",
+    "shazam top russian hits 2025",
 ]
 
-NIGHT_QUERIES = [
-    "uzbek lofi chill 2024 official",
-    "uzbek chill music 2024",
-    "uzbek slow 2024 official",
-    "uzbek romantic 2024 official",
-    "uzbek sad song 2024",
-    "uzbek love song 2024",
-    "russian lofi night high quality",
-    "english deep house vocal official",
-    "chill car music night drive 2024",
-    "synthwave night drive 2024 official",
-    "russian chill beats 2024",
-    "english chill hop 2024",
-    "ambient music night drive",
-    "deep house chill 2024"
+ENGLISH_QUERIES = [
+    "top hits 2025 most played",
+    "billie eilish hit 2025 official",
+    "sabrina carpenter hit song 2025",
+    "trending music 2025 most viewed",
+    "viral hit song 2025 official",
+    "the weeknd 2025 new hit",
+    "dua lipa 2025 hit official",
+    "drake 2025 new hit",
+    "post malone 2025 new song",
+    "taylor swift 2025 hit official",
+    "pop hits 2025 chart topper",
 ]
 
 # 5. YUKLAB OLISH PAPKASI
